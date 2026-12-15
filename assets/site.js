@@ -7,7 +7,12 @@ if (search) {
   const empty = document.querySelector('#sin-resultados');
   const cards = [...document.querySelectorAll('#catalogo .species-card')];
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  search.value = new URLSearchParams(location.search).get('q') || '';
+  const params = new URLSearchParams(location.search);
+  search.value = params.get('q') || '';
+  const genus = params.get('genero');
+  if (genus && [...selector.options].some(option => option.value === genus)) {
+    selector.value = genus;
+  }
   function filter() {
     const words = clean(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
