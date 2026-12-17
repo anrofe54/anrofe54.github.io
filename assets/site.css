@@ -250,3 +250,7 @@ input[type=search]::placeholder{color:#6b6255}
 
 /* Mantiene visible la firma en las miniaturas del catálogo. */
 .card-photo img[src^="assets/picoa-firmadas/"]{object-position:center bottom}
+
+/* Mantiene la firma visible en las tarjetas de Choiromyces. */
+.card-photo img[src$="/Choiromyces%20magnusii.jpg"],
+.card-photo img[src$="/Choiromyces%20venosus.jpg"]{object-position:center bottom}
