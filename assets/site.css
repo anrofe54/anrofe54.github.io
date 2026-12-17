@@ -247,3 +247,6 @@ input[type=search]::placeholder{color:#6b6255}
 [data-site-search] .search-result-primary a{min-height:60px;padding:.65rem .85rem;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:.22rem}
 [data-site-search] .search-result-primary .search-match-title{font-family:var(--display);font-size:clamp(1.34rem,3.8vw,1.8rem);font-weight:700;line-height:1.2}
 [data-site-search] .search-match-badge{order:-1;color:var(--green);font-size:.84rem;font-weight:700}
+
+/* Mantiene visible la firma en las miniaturas del catálogo. */
+.card-photo img[src^="assets/picoa-firmadas/"]{object-position:center bottom}
