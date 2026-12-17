@@ -14,6 +14,23 @@
     <changefreq>monthly</changefreq>
   </url>
 
+  <!-- Portada en inglés, índices de especies y exploración -->
+  <url>
+    <loc>https://trufamania.com/index-en.html</loc>
+  </url>
+  <url>
+    <loc>https://trufamania.com/especies.html</loc>
+  </url>
+  <url>
+    <loc>https://trufamania.com/species.html</loc>
+  </url>
+  <url>
+    <loc>https://trufamania.com/archivo.html</loc>
+  </url>
+  <url>
+    <loc>https://trufamania.com/archive.html</loc>
+  </url>
+
   <!-- Páginas principales en español -->
   <url>
     <loc>https://trufamania.com/las-trufas.htm</loc>
