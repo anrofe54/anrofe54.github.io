@@ -268,3 +268,7 @@ input[type=search]::placeholder{color:#6b6255}
 /* Mantiene la firma visible en las tarjetas de Terfezia. */
 .card-photo img[src$="/Terfezia%20boudieri.jpg"],
 .card-photo img[src$="/Terfezia%20canariensis.jpg"]{object-position:center bottom}
+
+/* Mantiene la firma visible en las tarjetas de Terfezia. */
+.card-photo img[src$="/Terfezia%20cistophila.jpg"],
+.card-photo img[src$="/Terfezia%20claveryi.jpg"]{object-position:center bottom}
