@@ -277,3 +277,7 @@ input[type=search]::placeholder{color:#6b6255}
 .card-photo img[src$="/Terfezia%20dunensis.jpg"],
 .card-photo img[src$="/Terfezia%20eliocrocae.jpg"],
 .card-photo img[src$="/Terfezia%20extremadurensis.jpg"]{object-position:center bottom}
+
+/* Mantiene la firma visible en las tarjetas de Terfezia. */
+.card-photo img[src$="/Terfezia%20fanfani.jpg"],
+.card-photo img[src$="/Terfezia%20grisea.jpg"]{object-position:center bottom}
