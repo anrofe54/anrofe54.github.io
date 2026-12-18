@@ -254,3 +254,6 @@ input[type=search]::placeholder{color:#6b6255}
 /* Mantiene la firma visible en las tarjetas de Choiromyces. */
 .card-photo img[src$="/Choiromyces%20magnusii.jpg"],
 .card-photo img[src$="/Choiromyces%20venosus.jpg"]{object-position:center bottom}
+
+/* Mantiene la firma visible en la tarjeta de Eremiomyces. */
+.card-photo img[src$="/Eremiomyces%20innocentii.jpg"]{object-position:center bottom}
