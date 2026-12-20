@@ -83,13 +83,19 @@ if (siteSearch) {
     const clean = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const words = s => clean(s).match(/[\p{L}\p{N}]+/gu) ?? [];
     const rows = window.TrufamaniaIndice?.[siteSearch.dataset.lang] ?? [];
-    const items = links.map((link, order) => ({
-      link, order,
-      badge: link.querySelector('.search-match-badge'),
-      text: clean(rows[order] ?? link.querySelector('.search-match-title')?.textContent ?? link.textContent),
-      wordText: ' ' + words(rows[order] ?? link.querySelector('.search-match-title')?.textContent ?? link.textContent).join(' ') + ' ',
-      taxon: words(link.dataset.taxon || ''),
-    }));
+    const items = links.map((link, order) => {
+      const title = link.querySelector('.search-match-title')?.textContent ?? link.textContent;
+      const aliases = (link.dataset.aliases ?? '').split('|').map(value => words(value).join(' ')).filter(Boolean);
+      const searchable = [title, rows[Number(link.dataset.key)] ?? '', ...aliases].join(' ');
+      return {
+        link, order,
+        badge: link.querySelector('.search-match-badge'),
+        text: clean(searchable),
+        wordText: ' ' + words(searchable).join(' ') + ' ',
+        taxon: words(link.dataset.taxon || ''),
+        aliases,
+      };
+    });
     function update() {
       const q = words(input.value);
       const phrase = q.join(' ');
@@ -103,7 +109,7 @@ if (siteSearch) {
       const needle = binomial ? ' ' + genus + ' ' + epithet + (complete ? ' ' : '') : '';
       const ranked = items.map(i => {
         if (!q.every(word => i.text.includes(word))) return {i, score: 0};
-        if (!binomial) return {i, score: 1};
+        if (!binomial) return {i, score: phrase && i.aliases.includes(phrase) ? 2 : 1};
         if (!i.wordText.includes(needle)) return {i, score: 0};
         const name = i.taxon.join(' ');
         if (name === phrase) return {i, score: 4};
@@ -116,7 +122,7 @@ if (siteSearch) {
       ranked.sort((a, b) => b.score - a.score || a.i.order - b.i.order);
       const first = ranked[0];
       // Highlight a clear taxonomic match, never a generic result or a tie.
-      const best = first?.score >= 3 && first.score > (ranked[1]?.score ?? 0) ? first.i : null;
+      const best = binomial && first?.score >= 3 && first.score > (ranked[1]?.score ?? 0) ? first.i : null;
       let shown = 0;
       const order = document.createDocumentFragment();
       for (const {i, score} of ranked) {
