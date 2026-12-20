@@ -140,3 +140,19 @@ if (siteSearch) {
     update();
   });
 }
+
+// The legal notice keeps its existing two language sections and old #english links.
+(() => {
+  const button = document.querySelector('[data-inline-language]');
+  if (!button) return;
+  const label = button.firstChild;
+  const syncLanguage = () => {
+    const english = window.location.hash === '#english';
+    button.setAttribute('href', english ? '#espanol' : '#english');
+    button.lang = english ? 'es' : 'en';
+    button.hreflang = button.lang;
+    label.nodeValue = english ? 'Español ' : 'English ';
+  };
+  syncLanguage();
+  window.addEventListener('hashchange', syncLanguage);
+})();

@@ -2,11 +2,10 @@
 """Regenera el pie bilingüe y el enlace «Sobre Trufamania», sin publicar."""
 
 import argparse
-from html import escape, unescape
+from html import escape
 import json
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {"google586dea1f497d9505.html", "edisclaimer.htm"}
@@ -17,31 +16,7 @@ LANG = re.compile(r'<html\b[^>]*\blang="(es|en)"', re.I)
 def link(url, label, attrs=''):
     return f'<a href="{escape(url, quote=True)}"{attrs}>{escape(label)}</a>'
 
-def opposite(n, s, nav, lang, fallback, root):
-    for tag in re.findall(r'<a\b[^>]*>', nav, re.I):
-        if not re.search(r'\bclass="[^"]*\bheader-language\b', tag):
-            continue
-        match = re.search(r'\bhref="([^"]+)"', tag)
-        if match:
-            dest = unescape(match[1])
-            u = urlsplit(dest)
-            if u.netloc in {'trufamania.com','www.trufamania.com'}:
-                return u.path.lstrip('/') + ('#'+u.fragment if u.fragment else '')
-            if not u.netloc and not u.scheme:
-                return dest
-    if n == 'privacidad.html':
-        return 'privacidad.html#english'
-    for tag in re.findall(r'<link\b[^>]*>', s, re.I):
-        if f'hreflang="{lang}"' not in tag:
-            continue
-        m=re.search(r'\bhref="([^"]+)"',tag)
-        if m:
-            u=urlsplit(unescape(m[1])); dest=u.path.lstrip('/')
-            if not dest:return fallback
-            if (root/unquote(dest)).is_file(): return dest+('#'+u.fragment if u.fragment else '')
-    return fallback
-
-def render(n, s, config, root):
+def render(n, s, config):
     lang = LANG.search(s)
     nav = list(NAV.finditer(s))
     if not lang or len(nav) != 1 or len(FOOT.findall(s)) != 1:
@@ -50,9 +25,6 @@ def render(n, s, config, root):
     d = config[lang]
     absolute = '/' if n == '404.html' else ''
     home = absolute + ('index.html' if lang == 'es' else 'index-en.html')
-    destlang, targetlang, fallback = d['idioma']
-    dest = opposite(n,s,nav[0][2],targetlang,fallback,root)
-    if absolute: dest = '/' + dest.lstrip('/')
     name = config['nombre']
     email = config['correo']
     about, about_url = d['sobre']
@@ -68,7 +40,6 @@ def render(n, s, config, root):
         f'<nav class="footer-links" aria-label="{escape(d["contacto"])}"><p class="footer-heading">{escape(d["contacto"])}</p><ul>{contact}</ul></nav>\n'
         '</div>\n'
         f'<div class="footer-bottom"><p>© {escape(name)} — {escape(config["autores"][lang])}</p>'
-        + link(dest,destlang,f' class="footer-language" hreflang="{targetlang}" lang="{targetlang}"')
         + '</div>\n</div>\n</footer>'
     )
     is_current = ' aria-current="page"' if n == about_url else ''
@@ -91,8 +62,8 @@ def main():
     for p in sorted(root.iterdir()):
         if not p.is_file() or p.suffix.lower() not in {'.htm','.html'} or p.name in SKIP: continue
         s=p.read_bytes().decode('utf-8')
-        new=render(p.name,s,config,root)
-        assert render(p.name,new,config,root)==new, p.name
+        new=render(p.name,s,config)
+        assert render(p.name,new,config)==new, p.name
         if new!=s:edits.append((p,new))
         count+=1
     if args.apply:

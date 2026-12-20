@@ -8,8 +8,7 @@
     "contacto":"Contacto",
     "enlaces":[["Especies","especies.html"],["Galería","galeria-trufas.htm"],["Vídeos","videos-trufas.htm"],["Gastronomía","gastronomia-trufas.htm"]],
     "sobre":["Sobre Trufamania","inicio-trufas.htm"],
-    "legal":["Aviso legal y privacidad","privacidad.html"],
-    "idioma":["English","en","index-en.html"]
+    "legal":["Aviso legal y privacidad","privacidad.html"]
   },
   "en": {
     "descripcion":"A field guide to truffles and hypogeous fungi. A non-commercial educational project.",
@@ -17,7 +16,6 @@
     "contacto":"Contact",
     "enlaces":[["Species","species.html"],["Gallery","truffles-gallery.htm"],["Videos","truffles-video.htm"],["Gastronomy","truffles-gastronomy.htm"]],
     "sobre":["About Trufamania","truffles-home.htm"],
-    "legal":["Legal notice and privacy","privacidad.html#english"],
-    "idioma":["Español","es","index.html"]
+    "legal":["Legal notice and privacy","privacidad.html#english"]
   }
 }

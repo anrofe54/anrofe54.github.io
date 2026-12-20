@@ -2,7 +2,7 @@
 
 ## Pie de página
 
-Los textos y los enlaces del pie común bilingüe se mantienen en `fragmentos/pie-pagina.json`. El estilo está en `assets/site.css`. El programa actualiza el pie y el último enlace del menú principal, preserva la navegación entre idiomas y no interviene en la indexación.
+Los textos y los enlaces del pie común bilingüe se mantienen en `fragmentos/pie-pagina.json`. El estilo está en `assets/site.css`. El programa actualiza el pie y el último enlace del menú principal, deja intacto el selector único de la cabecera y no añade enlaces de idioma al pie ni modifica la indexación.
 
 Desde la raíz, primero simula sin escribir:
 
