@@ -1,9 +1,23 @@
 {
-  "periodo": "2008-2026",
   "nombre": "Trufamania",
   "correo": "trufamania@gmail.com",
-  "derechos": {
-    "es": "Todos los derechos reservados.",
-    "en": "All rights reserved."
+  "autores": {"es":"Antonio Rodríguez y Encarna Buendía", "en":"Antonio Rodríguez and Encarna Buendía"},
+  "es": {
+    "descripcion":"Guía de campo de trufas y hongos hipogeos. Proyecto divulgativo, sin actividad comercial.",
+    "explorar":"Explorar",
+    "contacto":"Contacto",
+    "enlaces":[["Especies","especies.html"],["Galería","galeria-trufas.htm"],["Vídeos","videos-trufas.htm"],["Gastronomía","gastronomia-trufas.htm"]],
+    "sobre":["Sobre Trufamania","inicio-trufas.htm"],
+    "legal":["Aviso legal y privacidad","privacidad.html"],
+    "idioma":["English","en","index-en.html"]
+  },
+  "en": {
+    "descripcion":"A field guide to truffles and hypogeous fungi. A non-commercial educational project.",
+    "explorar":"Explore",
+    "contacto":"Contact",
+    "enlaces":[["Species","species.html"],["Gallery","truffles-gallery.htm"],["Videos","truffles-video.htm"],["Gastronomy","truffles-gastronomy.htm"]],
+    "sobre":["About Trufamania","truffles-home.htm"],
+    "legal":["Legal notice and privacy","privacidad.html#english"],
+    "idioma":["Español","es","index.html"]
   }
 }

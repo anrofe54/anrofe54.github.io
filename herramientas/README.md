@@ -1,23 +1,24 @@
-# Herramientas de Trufamanía
+# Herramientas de Trufamania
 
 ## Pie de página
 
-La fuente se mantiene primero en [Pruebas](https://github.com/anrofe54/pruebas-trufamania/blob/main/fragmentos/pie-pagina.json). Para trasladar un cambio ya probado, copia solamente `fragmentos/pie-pagina.json` a este repositorio y ejecuta estos comandos desde su raíz. No copies las páginas enteras: el programa escribe únicamente el texto de cada pie en su idioma y deja intacto el resto del HTML, incluida la configuración de indexación propia de cada sitio.
+Los textos y los enlaces del pie común bilingüe se mantienen en `fragmentos/pie-pagina.json`. El estilo está en `assets/site.css`. El programa actualiza el pie y el último enlace del menú principal, preserva la navegación entre idiomas y no interviene en la indexación.
 
-Primero, simula:
+Desde la raíz, primero simula sin escribir:
 
 ```bash
 python herramientas/aplicar_pie_pagina.py
 ```
 
-Si los cambios son los esperados, aplica y revisa:
+Después, aplica y revisa:
 
 ```bash
-python herramientas/aplicar_pie_pagina.py --apply && git diff --check
+python herramientas/aplicar_pie_pagina.py --apply
+git diff --check
 git diff
 ```
 
-El programa no publica nada y no modifica el aviso legal ni las páginas sin pie. El resultado queda escrito en el HTML y se ve sin JavaScript.
+El programa no publica nada. No toca el archivo de verificación de Google ni el aviso destinado al correo.
 
 ## Buscador interno
 
