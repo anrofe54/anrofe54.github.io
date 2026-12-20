@@ -39,7 +39,7 @@ def render(n, s, config):
         f'<nav class="footer-links" aria-label="{escape(d["explorar"])}"><p class="footer-heading">{escape(d["explorar"])}</p><ul>{expl}</ul></nav>\n'
         f'<nav class="footer-links" aria-label="{escape(d["contacto"])}"><p class="footer-heading">{escape(d["contacto"])}</p><ul>{contact}</ul></nav>\n'
         '</div>\n'
-        f'<div class="footer-bottom"><p>© {escape(name)} — {escape(config["autores"][lang])}</p>'
+        f'<div class="footer-bottom"><p>© {escape(config["periodo_derechos"])} {escape(name)} — {escape(config["autores"][lang])}. {escape(config["derechos"][lang])}</p>'
         + '</div>\n</div>\n</footer>'
     )
     is_current = ' aria-current="page"' if n == about_url else ''
