@@ -42,6 +42,7 @@ h1 em{color:var(--accent);font-weight:400}
 .lead{max-width:57ch;color:var(--muted);font-size:clamp(1.02rem,1.8vw,1.2rem);line-height:1.57;margin-top:1.38rem}
 .hero .lead{max-width:42ch}
 .hero-search{margin-block:1.8rem .85rem}
+.hero-search .search-help{margin-top:.45rem;color:var(--muted);font-size:.875rem;line-height:1.45}
 label{display:block;font-weight:700;font-size:.81rem;margin-bottom:.35rem}
 .search-line{display:flex;align-items:stretch;max-width:32rem}
 input[type=search],select{width:100%;min-width:0;min-height:48px;padding:.68rem .82rem;color:var(--ink);background:var(--card);border:1px solid #b9aa96;border-radius:.38rem}
@@ -68,6 +69,7 @@ input[type=search]::placeholder{color:#6b6255}
 .section{padding-block:72px 40px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.3rem}
 .section-head .eyebrow{margin-bottom:.55rem}
+.section-subtitle{margin-top:.55rem;color:var(--muted);font-size:1.04rem;line-height:1.5}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
 .species-card{min-width:0;border:1px solid var(--line);border-radius:.5rem;overflow:hidden;background:var(--card)}
 .species-card:focus-within{outline:3px solid var(--accent);outline-offset:4px}

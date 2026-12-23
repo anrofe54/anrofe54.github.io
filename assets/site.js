@@ -146,9 +146,16 @@ if (siteSearch) {
   const button = document.querySelector('[data-inline-language]');
   if (!button) return;
   const label = button.firstChild;
+  const citeLink = document.querySelector('.site-footer a[href="privacidad.html#como-citar"]');
   const syncLanguage = () => {
-    const english = window.location.hash === '#english';
-    button.setAttribute('href', english ? '#espanol' : '#english');
+    const hash = window.location.hash;
+    const citation = hash === '#como-citar' || hash === '#how-to-cite';
+    const english = hash === '#english' || hash === '#how-to-cite';
+    button.setAttribute('href', citation ? (english ? '#como-citar' : '#how-to-cite') : (english ? '#espanol' : '#english'));
+    if (citeLink) {
+      citeLink.href = english ? 'privacidad.html#how-to-cite' : 'privacidad.html#como-citar';
+      citeLink.textContent = english ? 'How to cite' : 'Cómo citar';
+    }
     button.lang = english ? 'es' : 'en';
     button.hreflang = button.lang;
     label.nodeValue = english ? 'Español ' : 'English ';

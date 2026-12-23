@@ -29,9 +29,10 @@ def render(n, s, config):
     email = config['correo']
     about, about_url = d['sobre']
     legal, legal_url = d['legal']
+    cite, cite_url = d['citar']
     expl = ''.join(f'<li>{link(absolute+url,label)}</li>' for label,url in d['enlaces'])
     contact = ''.join('<li>'+a+'</li>' for a in [
-        link(absolute+about_url,about),link('mailto:'+email,email),link(absolute+legal_url,legal)])
+        link(absolute+about_url,about),link('mailto:'+email,email),link(absolute+legal_url,legal),link(absolute+cite_url,cite)])
     intro = escape(d['descripcion'])
     if d.get('aviso'):
         intro += '<br><strong>'+escape(d['aviso'])+'</strong>'

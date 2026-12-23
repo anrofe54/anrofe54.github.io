@@ -12,7 +12,8 @@
     "contacto":"Contacto",
     "enlaces":[["Especies","especies.html"],["Galería","galeria-trufas.htm"],["Vídeos","videos-trufas.htm"],["Gastronomía","gastronomia-trufas.htm"]],
     "sobre":["Sobre Trufamania","inicio-trufas.htm"],
-    "legal":["Aviso legal y privacidad","privacidad.html"]
+    "legal":["Aviso legal y privacidad","privacidad.html"],
+    "citar":["Cómo citar","privacidad.html#como-citar"]
   },
   "en": {
     "descripcion":"A field guide to truffles and hypogeous fungi.",
@@ -22,6 +23,7 @@
     "contacto":"Contact",
     "enlaces":[["Species","species.html"],["Gallery","truffles-gallery.htm"],["Videos","truffles-video.htm"],["Gastronomy","truffles-gastronomy.htm"]],
     "sobre":["About Trufamania","truffles-home.htm"],
-    "legal":["Legal notice and privacy","privacidad.html#english"]
+    "legal":["Legal notice and privacy","privacidad.html#english"],
+    "citar":["How to cite","privacidad.html#how-to-cite"]
   }
 }
