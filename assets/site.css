@@ -398,3 +398,18 @@ input[type=search]::placeholder{color:#6b6255}
 
 /* Same 4:3 frame, preserve the lower author signature of T. dunensis. */
 .science-species img[src$="/Terfezia%20dunensis.jpg"]{object-fit:cover;object-position:center bottom}
+
+/* Radio Hellín interview: a compact, responsive topic index. */
+.video-interview{max-width:650px}
+.migrated-copy .video-interview h2{margin-top:0;border-top:0;padding-top:0}
+.video-interview .interview-meta{color:var(--muted);font-size:.875rem;line-height:1.45;margin:.45rem 0 .85rem}
+.video-interview .video-poster{margin:.65rem 0 .25rem}
+.video-interview .interview-credit{font-size:.82rem;color:var(--muted);margin:0 0 1rem}
+.interview-chapters{border:1px solid var(--line);border-radius:.45rem;padding:.8rem 1rem;background:var(--card)}
+.migrated-copy .interview-chapters h3{margin:0 0 .5rem;font-size:1.13rem}
+.migrated-copy .interview-chapters ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.1rem}
+.migrated-copy .interview-chapters li{margin:0;border-top:1px solid var(--line)}
+.interview-chapters a{display:flex;align-items:baseline;gap:.55rem;min-height:44px;padding:.45rem 0;font-size:.94rem;line-height:1.35;text-decoration:none}
+.interview-chapters a:hover span:last-child,.interview-chapters a:focus-visible span:last-child{text-decoration:underline}
+.interview-time{font-variant-numeric:tabular-nums;font-weight:700;flex:none;min-width:3.1ch}
+@media(max-width:600px){.migrated-copy .interview-chapters ul{grid-template-columns:1fr}}
