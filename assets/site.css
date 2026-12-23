@@ -368,3 +368,31 @@ input[type=search]::placeholder{color:#6b6255}
   .topbar > nav{grid-column:1/-1;grid-row:2;column-gap:.8rem;justify-content:flex-start}
   .topbar > a.header-language{grid-column:2}
 }
+
+/* Contribution to science — bilingual homepage feature */
+.science-panel {
+  margin-block:clamp(1.7rem,4vw,3rem) 0;
+  padding:clamp(1rem,3vw,2rem);
+  border:1px solid var(--line);border-radius:.8rem;background:#f5efe2;
+}
+.science-heading {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(.65rem,2.4vw,1.8rem);color:var(--accent);line-height:1.1;margin-bottom:.3rem}
+.science-count {font-size:clamp(3.2rem,7vw,5.25rem);line-height:.95;letter-spacing:-.05em}
+.science-heading-text {font-size:clamp(1.6rem,3.8vw,2.65rem);letter-spacing:-.035em;overflow-wrap:anywhere}
+.science-intro {color:var(--muted);font-size:1.04rem;line-height:1.5;margin:0 0 1.25rem}
+.science-species {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.15rem);list-style:none;padding:0;margin:0}
+.science-species li {min-width:0}
+.science-species a {display:grid;min-width:0;gap:.45rem;align-content:start;height:100%;text-decoration:none;padding:.55rem .55rem .75rem;border:1px solid var(--line);border-radius:.47rem;background:var(--card)}
+.science-species a:hover,.science-species a:focus-visible {border-color:var(--accent)}
+.science-species a:hover .science-name,.science-species a:focus-visible .science-name {text-decoration:underline}
+.science-species img {width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;background:var(--washed);border-radius:.3rem}
+.science-name {display:block;font:italic 1.28rem/1.2 var(--display);overflow-wrap:anywhere;color:var(--ink)}
+.science-year {display:block;font-size:.88rem;color:var(--muted);margin-top:.18rem}
+.science-all {margin-top:1rem;padding:.35rem 0;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;font-size:1rem}
+@media(max-width:680px){
+  .science-species {grid-template-columns:1fr}
+  .science-species a {grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:.72rem;align-items:center;align-content:center;padding:.5rem}
+  .science-name {font-size:1.13rem}
+}
+
+/* Same 4:3 frame, preserve the lower author signature of T. dunensis. */
+.science-species img[src$="/Terfezia%20dunensis.jpg"]{object-fit:cover;object-position:center bottom}

@@ -32,10 +32,15 @@ def render(n, s, config):
     expl = ''.join(f'<li>{link(absolute+url,label)}</li>' for label,url in d['enlaces'])
     contact = ''.join('<li>'+a+'</li>' for a in [
         link(absolute+about_url,about),link('mailto:'+email,email),link(absolute+legal_url,legal)])
+    intro = escape(d['descripcion'])
+    if d.get('aviso'):
+        intro += '<br><strong>'+escape(d['aviso'])+'</strong>'
+    if d.get('descripcion_final'):
+        intro += '<br>'+escape(d['descripcion_final'])
     foot = (
         '<footer class="site-footer">\n<div class="wrap footer-inner">\n'
         '<div class="footer-columns">\n'
-        f'<section class="footer-intro"><p class="footer-brand">{link(home,name)}</p><p>{escape(d["descripcion"])}</p></section>\n'
+        f'<section class="footer-intro"><p class="footer-brand">{link(home,name)}</p><p>{intro}</p></section>\n'
         f'<nav class="footer-links" aria-label="{escape(d["explorar"])}"><p class="footer-heading">{escape(d["explorar"])}</p><ul>{expl}</ul></nav>\n'
         f'<nav class="footer-links" aria-label="{escape(d["contacto"])}"><p class="footer-heading">{escape(d["contacto"])}</p><ul>{contact}</ul></nav>\n'
         '</div>\n'
